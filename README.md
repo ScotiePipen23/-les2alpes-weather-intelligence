@@ -26,7 +26,7 @@ The dashboard calculates the median snowfall across the available model feeds fo
 ## Community reports
 
 The rider-report section links to:
-- [Skipass LIVE](https://www.skipass.com/live/)
+- [Skipass LIVE](https://www.skipass.com/live/les-deux-alpes/)
 - [Skiinfo – Les 2 Alpes](https://es.skiinfo.com/alpes-septentrionales/les-2-alpes/ski-report-reviews)
 - [OnTheSnow – Les 2 Alpes](https://www.onthesnow.co.uk/northern-alps/les-2-alpes/ski-report-reviews)
 
