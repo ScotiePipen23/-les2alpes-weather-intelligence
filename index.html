@@ -123,7 +123,7 @@ h2{font-size:19px;margin:0}.section-sub{color:var(--muted);font-size:12px;margin
   <div class="section-head"><div><h2>04 · Rider reports</h2><p class="section-sub">Comentarios y observaciones de personas que han estado en las pistas.</p></div><span class="pill">FYI · No es un forecast</span></div>
   <div class="card">
     <div class="rider-grid">
-      <a class="rider-link" href="https://www.skipass.com/live/" target="_blank" rel="noopener noreferrer">
+      <a class="rider-link" href="https://www.skipass.com/live/les-deux-alpes/" target="_blank" rel="noopener noreferrer">
         <span class="pill">Comunidad independiente</span><strong>Skipass LIVE ↗</strong><span>Crónicas desde las pistas, fotos, sectores y valoración de la jornada.</span>
       </a>
       <a class="rider-link" href="https://es.skiinfo.com/alpes-septentrionales/les-2-alpes/ski-report-reviews" target="_blank" rel="noopener noreferrer">
@@ -303,7 +303,7 @@ async function run(){
   try{
     packs=await Promise.all(bands.map(getBand));
     const totalModels=packs.reduce((n,p)=>n+p.models.length,0);
-    forecastStart=new Date();forecastStart.setMinutes(0,0,0);
+    forecastStart=new Date();forecastStart.setMinutes(0,0,0);forecastStart.setHours(forecastStart.getHours()+1);
     $('updated').textContent='Actualizado: '+new Intl.DateTimeFormat('es-ES',{dateStyle:'medium',timeStyle:'short',timeZone:'Europe/Paris'}).format(new Date())+' · Open-Meteo';
     const fallback=packs.some(p=>p.models.some(m=>m.id==='best_match'));
     $('status').textContent=totalModels+' series recibidas · 3 altitudes'+(fallback?' · alguna altitud usa Best Match por falta de modelos específicos':'');
