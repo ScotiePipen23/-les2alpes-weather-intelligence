@@ -1,40 +1,73 @@
 # Les 2 Alpes Weather Intelligence
 
-Spanish-language, mobile-first weather dashboard for Les Deux Alpes. Static website hosted with GitHub Pages.
+A simple, Spanish-language mountain forecast dashboard for Les Deux Alpes. Hosted as a static website with GitHub Pages.
 
-## Features
-- Open-Meteo hourly forecasts at 1,650m, 2,600m and 3,500m.
-- Attempts Météo-France, ECMWF and ICON model series; unavailable responses are skipped and Best Match is used if all model requests fail.
-- 72-hour forecast in morning / midday / night periods and seven-day snowfall outlook.
-- Approximate snowline interpolation and a heuristic powder-day score.
-- Links to official resort webcams, snow report, Snow-Forecast and Windy for manual cross-checking.
+## V2 dashboard
+
+The dashboard is intentionally kept focused on four sections:
+
+1. **Snowfall timeline:** 3-hour snowfall bars for the next 72 hours, with an elevation selector.
+2. **Elevation heatmap:** 6-hour snowfall windows for the base (1,650m), middle mountain (2,600m) and upper mountain (3,500m).
+3. **Model agreement:** side-by-side 72-hour snowfall totals from the available model feeds, with a median summary and min/max spread.
+4. **Rider reports:** external links to community observations from Skipass LIVE, Skiinfo and OnTheSnow. Rider reports remain separate from the numerical forecast.
+
+## Forecast data
+
+The frontend requests hourly data from the Open-Meteo Forecast API for three representative elevations. It attempts these model feeds:
+
+- Météo-France Seamless
+- ECMWF IFS 0.25°
+- ICON Seamless
+
+Unavailable model feeds are skipped. If all selected model requests fail at an elevation, the app requests Open-Meteo Best Match for that elevation.
+
+The dashboard calculates the median snowfall across the available model feeds for each time window. It also displays the minimum-to-maximum spread. This is a simple comparison summary, not a calibrated probability forecast or a statistically validated weighted blend. The feeds may differ in resolution, update time and underlying modelling approach.
+
+## Community reports
+
+The rider-report section links to:
+- [Skipass LIVE](https://www.skipass.com/live/)
+- [Skiinfo – Les 2 Alpes](https://es.skiinfo.com/alpes-septentrionales/les-2-alpes/ski-report-reviews)
+- [OnTheSnow – Les 2 Alpes](https://www.onthesnow.co.uk/northern-alps/les-2-alpes/ski-report-reviews)
+
+These are external pages. The app does not scrape, store or republish user comments. Check the date of the actual outing and the piste/sector described. Skiinfo and OnTheSnow may display overlapping or syndicated reports, so they should not automatically be treated as independent observations.
 
 ## Publish with GitHub Pages
+
 1. Open this repository → **Settings** → **Pages**.
 2. Under **Build and deployment**, choose **Deploy from a branch**.
 3. Choose branch **main** and folder **/(root)**, then **Save**.
-4. GitHub will display the published website URL in the Pages section.
+4. GitHub displays the published website URL in the Pages section.
 
 Expected URL: https://scotiepipen23.github.io/-les2alpes-weather-intelligence/
 
 Commits to `main` automatically trigger deployment. It may take a short time for each update to appear.
 
 ## Local preview
+
 Run `python3 -m http.server 8080` from the repository folder and open http://localhost:8080.
 
-## Editing
-For small changes, edit `index.html` in GitHub and commit to `main`. For larger changes, create a branch, test locally, then merge into `main`.
+## Updating
 
-## Security
-The repository and site are intentionally public. The frontend calls the public Open-Meteo endpoint directly; no API key or backend secret is used. Never commit passwords, tokens or private keys.
+For small changes, edit `index.html` in GitHub and commit to `main`. GitHub Pages republishes the site automatically.
 
-## Data quality and limitations
-- Weather data is forecast model output, not on-mountain observations.
-- Model endpoints may change or be unavailable; Best Match fallback is included.
-- Snowline is interpolated from temperature and is not a measured rain/snow boundary.
-- Powder score is a simple snowfall/wind heuristic, not a guarantee of conditions.
-- Webcam and external forecast pages are links for manual validation; no scraping or automated image analysis is performed.
-- Not an avalanche forecast, road report or lift-status feed. Check official safety bulletins and resort operations information.
-- Open-Meteo attribution is required and free use is subject to its current terms and fair-use limits. Check current terms before commercial use or high-volume requests.
+## Security and privacy
 
-Sources: [Open-Meteo](https://open-meteo.com/en/docs), [Les 2 Alpes webcams](https://www.les2alpes.com/hiver/live/webcams/), [resort snow report](https://www.skipass-2alpes.com/fr/meteo).
+- The repository and website are intentionally public.
+- The frontend calls the public Open-Meteo endpoint directly; no API key or backend secret is used.
+- Do not commit passwords, tokens, private keys or personal information.
+- Rider reports are opened on their original third-party websites. This MVP does not copy user content into the dashboard.
+
+## Limitations and safety
+
+- Forecast model output is not an on-mountain observation.
+- The median across available feeds is a simple consensus summary, not a validated probability or weighted forecast.
+- Snowfall estimates can vary with model resolution, update cycle, or snow-to-water conversion and local terrain effects.
+- The 1,650m / 2,600m / 3,500m points are representative elevation bands, not piste-level forecasts.
+- Rider reports are subjective and may be stale or refer to one particular sector.
+- Webcam, resort snow report, Windy and Snow-Forecast links are manual cross-checks; webcam images are not analysed automatically.
+- This is not an avalanche forecast, road report or lift-status feed. Check official safety bulletins, local conditions and resort operations information.
+
+## Attribution and API terms
+
+Weather data is provided via [Open-Meteo](https://open-meteo.com/). Attribution is required. API access and free-use limits are subject to the current [Open-Meteo terms](https://open-meteo.com/en/terms). Check the current terms before commercial use or high-volume requests.
